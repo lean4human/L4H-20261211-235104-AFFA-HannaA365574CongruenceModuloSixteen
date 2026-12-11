@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235104-AFFA-HannaA365574CongruenceModuloSixteen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The normalized series described below exists. Hanna’s second conjecture asserts that for every such series and every integer $n>1$,\n\n$$a(2^n-2)\\equiv 3\\pmod{16}.$$\n\nThis means that the indicated coefficient equals an integer congruent to $3$ modulo $16$.",
+          "title": "Hanna’s modulo sixteen conjecture for OEIS A365574",
+          "value": "The conjecture determines the exact residue modulo sixteen at each of the specified indices, refining the parity information there."
+        },
+        "zh": {
+          "statement": "下述归一化级数存在。Hanna 的猜想二断言，对每个这样的级数及每个整数 $n>1$，都有\n\n$$a(2^n-2)\\equiv 3\\pmod{16}.$$\n\n也就是说，相应的系数等于一个模 $16$ 余 $3$ 的整数。",
+          "title": "Hanna 关于 OEIS A365574 的模十六同余猜想",
+          "value": "该猜想确定每个指定下标处系数的模十六剩余类，细化了这些系数的奇偶信息。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "Conjecture Two in the Comments field. The defining identity is in the entry heading and the first item of the Formula field. The Example field gives the constant term.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna introduced the sequence and posed the congruence conjecture in the On-Line Encyclopedia of Integer Sequences.",
+        "revision": "dbb5325d3347dbd54c96e8a38482c2457c05f70a",
+        "sha256": "ddfb0111fe3d5562440b56f106d43d4cc585431ec164df0fd36844cc286ca49e"
+      },
+      "state": "preparing",
+      "target_digest": "38ae452c74516da5d696aa4794fd73c740981f1c4e24d995d9a5ae45e96b33d7"
+    }
+  }
 }
