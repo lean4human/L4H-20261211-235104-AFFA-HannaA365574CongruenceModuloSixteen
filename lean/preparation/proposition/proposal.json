@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{k\\ge 0}a(k)x^k$ be a formal power series in $\\mathbb{Q}[[x]]$ with $A(0)=1$.",
+      "id": "normalized-formal-series",
+      "lean_fragment": "let isGF : PowerSeries ℚ → Prop := fun A =>\n    PowerSeries.constantCoeff A = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $r>1$, require\n\n$$[x^{r-1}]\\frac{\\bigl(1+(r+1)xA(x)\\bigr)^r}{A(x)^r}=r(r+2)^{r-2}.$$\n\nHere $[x^j]$ extracts the coefficient of $x^j$. The quotient uses the formal multiplicative inverse of $A(x)^r$, which exists because $A(0)=1$.",
+      "id": "defining-coefficient-identity",
+      "lean_fragment": "∀ r : ℕ, 1 < r →\n        PowerSeries.coeff (r - 1)\n          ((1 + PowerSeries.C ((r : ℚ) + 1) * PowerSeries.X * A) ^ r * (A ^ r)⁻¹) =\n            (r : ℚ) * ((r : ℚ) + 2) ^ (r - 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized series described below exists.",
+      "id": "existence-of-normalized-series",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, isGF A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna’s second conjecture asserts that for every such series and every integer $n>1$,\n\n$$a(2^n-2)\\equiv 3\\pmod{16}.$$",
+      "id": "all-exponents-and-congruence",
+      "lean_fragment": "∀ A : PowerSeries ℚ, isGF A → ∀ n : ℕ, 1 < n →\n      ∃ m : ℤ, PowerSeries.coeff (2 ^ n - 2) A = (m : ℚ) ∧ Int.ModEq 16 m 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This means that the indicated coefficient equals an integer congruent to $3$ modulo $16$.",
+      "id": "integer-coefficient-witness",
+      "lean_fragment": "∃ m : ℤ, PowerSeries.coeff (2 ^ n - 2) A = (m : ℚ) ∧ Int.ModEq 16 m 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dbb5325d3347dbd54c96e8a38482c2457c05f70a",
+  "reading": {
+    "en": {
+      "contribution": "The statement defines the normalized rational formal power series, asserts its existence and specifies the integer residue of each selected coefficient.",
+      "credit": "Paul D. Hanna introduced the sequence in the On-Line Encyclopedia of Integer Sequences and stated this claim as the second conjecture in the Comments field.",
+      "motivation": "Hanna asks for the precise residue modulo sixteen at the indices two less than powers of two, starting with the index two.",
+      "statement": "The normalized series described below exists. Hanna’s second conjecture asserts that for every such series and every integer $n>1$,\n\n$$a(2^n-2)\\equiv 3\\pmod{16}.$$\n\nThis means that the indicated coefficient equals an integer congruent to $3$ modulo $16$.",
+      "title": "Hanna’s modulo sixteen conjecture for OEIS A365574"
+    },
+    "zh": {
+      "contribution": "题面用系数恒等式定义归一化的有理形式幂级数，断言它存在，并要求每个指定下标处的系数等于一个模十六余三的整数。",
+      "credit": "Paul D. Hanna 在《整数数列在线百科全书》中引入该数列，并在评论栏以猜想二提出这项同余。",
+      "motivation": "Hanna 追问从下标二起，每个比二的幂小二的下标处，系数模十六究竟余多少。",
+      "statement": "下述归一化级数存在。Hanna 的猜想二断言，对每个这样的级数及每个整数 $n>1$，都有\n\n$$a(2^n-2)\\equiv 3\\pmod{16}.$$\n\n也就是说，相应的系数等于一个模 $16$ 余 $3$ 的整数。",
+      "title": "Hanna 关于 OEIS A365574 的模十六同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235104-AFFA-HannaA365574CongruenceModuloSixteen",
+  "review_scope": {
+    "boundary_cases": "The defining variable first takes value two, with extraction index one and right-hand exponent zero. The congruence exponent first takes value two, with coefficient index two.",
+    "correspondence": {
+      "conclusion": "For every exponent greater than one the coefficient at the index two less than that power of two equals an integer of residue three modulo sixteen.",
+      "correspondence": "The bounded integer indices are represented by natural indices, the quotient by multiplication by the formal inverse, and the congruence by an integer witness with the required residue.",
+      "definitions": "The heading and the first Formula item give the coefficient identity. The expansion, offset and Example field specify indexing and constant coefficient one.",
+      "hypotheses": "The series is a normalized rational formal power series satisfying the defining diagonal identity at every integer greater than one.",
+      "reviewer": "site-review-ZbhUoWiRQCM5d7c50XWhY0fMjrqO6jd5dR-sBOYg1Pc",
+      "scope": "The statement covers the full independently posed second conjecture. The source also separately lists a parity conjecture and asks for a closed formula for the series.",
+      "source_statement": "The original question is Paul D. Hanna’s second conjecture in the Comments field of the encyclopedia entry A365574."
+    },
+    "dependencies": "The target only imports Mathlib. The fixed Trureturing definition, existence result and uniqueness lemma corroborate source correspondence. The modulo sixteen assertion is a separate proof obligation.",
+    "domains": "The ambient ring is the rational formal power series ring. The offset, coefficient indices and constrained exponent variables are natural, and the residue witness is an integer.",
+    "nonvacuity": "The target includes existence as a conjunct. The fixed result for Conjecture One and its uniqueness lemma justify referring to the same normalized series throughout.",
+    "preparer": "site-publication-dbb5325d3347dbd54c96e8a38482c2457c05f70a",
+    "reviewer": "site-review-ZbhUoWiRQCM5d7c50XWhY0fMjrqO6jd5dR-sBOYg1Pc",
+    "source_sha256": "ddfb0111fe3d5562440b56f106d43d4cc585431ec164df0fd36844cc286ca49e",
+    "target_digest": "38ae452c74516da5d696aa4794fd73c740981f1c4e24d995d9a5ae45e96b33d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "Conjecture Two in the Comments field. The defining identity is in the entry heading and the first item of the Formula field. The Example field gives the constant term.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna introduced the sequence and posed the congruence conjecture in the On-Line Encyclopedia of Integer Sequences.",
+    "revision": "dbb5325d3347dbd54c96e8a38482c2457c05f70a",
+    "sha256": "ddfb0111fe3d5562440b56f106d43d4cc585431ec164df0fd36844cc286ca49e"
+  },
+  "source_digest": "ddfb0111fe3d5562440b56f106d43d4cc585431ec164df0fd36844cc286ca49e",
+  "sources": {
+    "README.md": {
+      "sha256": "ddfb0111fe3d5562440b56f106d43d4cc585431ec164df0fd36844cc286ca49e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isGF : PowerSeries ℚ → Prop := fun A =>\n    PowerSeries.constantCoeff A = 1 ∧\n      ∀ r : ℕ, 1 < r →\n        PowerSeries.coeff (r - 1)\n          ((1 + PowerSeries.C ((r : ℚ) + 1) * PowerSeries.X * A) ^ r * (A ^ r)⁻¹) =\n            (r : ℚ) * ((r : ℚ) + 2) ^ (r - 2)\n  (∃ A : PowerSeries ℚ, isGF A) ∧\n    ∀ A : PowerSeries ℚ, isGF A → ∀ n : ℕ, 1 < n →\n      ∃ m : ℤ, PowerSeries.coeff (2 ^ n - 2) A = (m : ℚ) ∧ Int.ModEq 16 m 3\n",
+    "state": "preparing",
+    "target_digest": "38ae452c74516da5d696aa4794fd73c740981f1c4e24d995d9a5ae45e96b33d7"
+  },
+  "target_id": "proposition"
+}
