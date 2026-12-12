@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The normalization fixes the coefficient at index zero. The congruence starts at index two.",
+      "clause": "normalized-formal-series",
+      "conclusion": "The constant coefficient condition is the first conjunct of the predicate. The defining coefficient identity is its second conjunct.",
+      "definitions": "The expansion indexed by nonnegative integers identifies each sequence term with the formal coefficient at that index.",
+      "dependencies": "Mathlib provides rational formal power series, constant coefficient and coefficient extraction. These are formal operations.",
+      "hypotheses": "The example begins with constant term one and the source offset starts at zero. Lean imposes the corresponding constant coefficient.",
+      "nonvacuity": "The separate existence conjunct requires a series that satisfies both parts of the predicate, including normalization.",
+      "quantifiers": "The definition is a predicate on rational formal power series. The target quantifies over solutions of that predicate.",
+      "scope_and_credit": "The expansion and normalization come from the Formula and Example fields of the entry authored by Paul D. Hanna.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admissible value, two, the extracted index is one and the exponent on the right is zero. Both subtractions are exact throughout the range.",
+      "clause": "defining-coefficient-identity",
+      "conclusion": "The extracted index is one less than the common power of the numerator and denominator. On the right, the index multiplies its shift by two raised to the index minus two.",
+      "definitions": "Coefficient extraction applies to the full quotient. Lean multiplies the powered numerator by the formal inverse of the powered denominator.",
+      "dependencies": "Mathlib supplies multiplication, natural powers, the formal inverse and the map from rational scalars into the series ring.",
+      "hypotheses": "The common hypothesis that the constant coefficient is one makes the denominator a unit. The index variable is also greater than one.",
+      "nonvacuity": "The target requires an actual normalized series with the identity at every admissible value. The fixed parity result supplies such a series.",
+      "quantifiers": "The identity is imposed for every integer greater than one. The lower bound makes the natural-number range in Lean the same range.",
+      "scope_and_credit": "The entry heading and the first formula give this identity as the defining relation for Hanna’s series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is one, and the defining identities for this witness begin with the index variable equal to two.",
+      "clause": "existence-of-normalized-series",
+      "conclusion": "The target requires a witness for the first conjunct independently of the universally quantified congruence in the second conjunct.",
+      "definitions": "A witness is a formal power series over the rationals. The shared predicate imposes constant coefficient one and the defining identities.",
+      "dependencies": "The frozen existence proposition uses Mathlib. The fixed Trureturing existence and uniqueness results corroborate correspondence to the named series.",
+      "hypotheses": "The existence assertion is unconditional. The witness must satisfy every defining identity for its specified range.",
+      "nonvacuity": "The fixed proof of Conjecture One establishes existence for this same predicate. Its uniqueness lemma identifies all normalized witnesses with the series referred to by Hanna.",
+      "quantifiers": "The first conjunct asserts that there is at least one rational formal power series satisfying the entire generating predicate.",
+      "scope_and_credit": "The entry treats the generating series as defined and displays initial terms. The existing Trureturing result supplies a separate existence fact for this correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first selected index is two. Exponent one and the constant term are outside the second conjecture.",
+      "clause": "all-exponents-and-congruence",
+      "conclusion": "At each admissible exponent the coefficient has an integer representative congruent to three modulo sixteen, as asserted in Conjecture Two.",
+      "definitions": "The selected index is two raised to the exponent, minus two. The selected rational coefficient is interpreted through an integer representative.",
+      "dependencies": "The target uses Mathlib integer modular equality with modulus sixteen. The fixed result about odd support settles the parity question.",
+      "hypotheses": "The series satisfies the normalization and defining identities. The exponent must be strictly greater than one.",
+      "nonvacuity": "The explicit existence conjunct guarantees a normalized series to which the universal requirement applies.",
+      "quantifiers": "The target ranges over every normalized solution and every integer exponent greater than one. The fixed uniqueness result identifies all such solutions.",
+      "scope_and_credit": "Hanna’s Comments field separately states this congruence as Conjecture Two. The preceding parity biconditional is Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first witness is required at index two. The modulus is the positive integer sixteen throughout the range.",
+      "clause": "integer-coefficient-witness",
+      "conclusion": "The witness must both equal the coefficient after casting and have residue three modulo sixteen. This expresses the integer meaning of the original congruence.",
+      "definitions": "Lean equates the rational coefficient to the rational image of an integer. The modular equality is a relation on that integer.",
+      "dependencies": "The frozen statement uses the integer-to-rational cast and integer modular equality from Mathlib. The known parity result supplies integer representatives for the same series.",
+      "hypotheses": "The witness is required under the same generating predicate and exponent bound as the congruence. Integrality is part of the resulting coefficient statement.",
+      "nonvacuity": "Equality with the rational coefficient fixes the integer representative by injectivity of the cast, and the existence conjunct supplies the series.",
+      "quantifiers": "An integer representative is required at each selected index of every normalized series for every admissible exponent.",
+      "scope_and_credit": "Hanna’s original integer-sequence conjecture supplies the residue claim. The formal integer witness makes its meaning explicit over the rational coefficient ring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6655984ee5a7abc4b8163b3e6c0c67222114b45afd6ec288874d74cc6b8e6565",
+  "repository": "lean4human/L4H-20261211-235104-AFFA-HannaA365574CongruenceModuloSixteen",
+  "reviewer_operation": "site-review-ZbhUoWiRQCM5d7c50XWhY0fMjrqO6jd5dR-sBOYg1Pc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS heading and first Formula item determine the generating identity, the offset and Example field fix coefficient indexing and normalization, and the second conjecture in Comments states the entire modulo sixteen assertion. The frozen statement asserts the existence implicit in the named series and tests every normalized solution. The fixed proof of Conjecture One establishes existence and uniqueness for that same predicate. The parity conjecture and the closed-form question are separate clauses in the source with their own scope.",
+  "source_digest": "ddfb0111fe3d5562440b56f106d43d4cc585431ec164df0fd36844cc286ca49e",
+  "target_id": "proposition"
+}
