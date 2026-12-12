@@ -24,6 +24,30 @@
           "value": "该猜想确定每个指定下标处系数的模十六剩余类，细化了这些系数的奇偶信息。"
         }
       },
+      "review": {
+        "boundary_cases": "The defining variable first takes value two, with extraction index one and right-hand exponent zero. The congruence exponent first takes value two, with coefficient index two.",
+        "correspondence": {
+          "conclusion": "For every exponent greater than one the coefficient at the index two less than that power of two equals an integer of residue three modulo sixteen.",
+          "correspondence": "The bounded integer indices are represented by natural indices, the quotient by multiplication by the formal inverse, and the congruence by an integer witness with the required residue.",
+          "definitions": "The heading and the first Formula item give the coefficient identity. The expansion, offset and Example field specify indexing and constant coefficient one.",
+          "hypotheses": "The series is a normalized rational formal power series satisfying the defining diagonal identity at every integer greater than one.",
+          "reviewer": "site-review-ZbhUoWiRQCM5d7c50XWhY0fMjrqO6jd5dR-sBOYg1Pc",
+          "scope": "The statement covers the full independently posed second conjecture. The source also separately lists a parity conjecture and asks for a closed formula for the series.",
+          "source_statement": "The original question is Paul D. Hanna’s second conjecture in the Comments field of the encyclopedia entry A365574."
+        },
+        "dependencies": "The target only imports Mathlib. The fixed Trureturing definition, existence result and uniqueness lemma corroborate source correspondence. The modulo sixteen assertion is a separate proof obligation.",
+        "domains": "The ambient ring is the rational formal power series ring. The offset, coefficient indices and constrained exponent variables are natural, and the residue witness is an integer.",
+        "evidence": {
+          "audit_sha256": "9016fa6ecffa9cb6b4fd53f7cae0a0935f51bab6a7a4d21f82ee910cf396da79",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6655984ee5a7abc4b8163b3e6c0c67222114b45afd6ec288874d74cc6b8e6565"
+        },
+        "nonvacuity": "The target includes existence as a conjunct. The fixed result for Conjecture One and its uniqueness lemma justify referring to the same normalized series throughout.",
+        "preparer": "site-publication-dbb5325d3347dbd54c96e8a38482c2457c05f70a",
+        "reviewer": "site-review-ZbhUoWiRQCM5d7c50XWhY0fMjrqO6jd5dR-sBOYg1Pc",
+        "source_sha256": "ddfb0111fe3d5562440b56f106d43d4cc585431ec164df0fd36844cc286ca49e",
+        "target_digest": "38ae452c74516da5d696aa4794fd73c740981f1c4e24d995d9a5ae45e96b33d7"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "dbb5325d3347dbd54c96e8a38482c2457c05f70a",
         "sha256": "ddfb0111fe3d5562440b56f106d43d4cc585431ec164df0fd36844cc286ca49e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "38ae452c74516da5d696aa4794fd73c740981f1c4e24d995d9a5ae45e96b33d7"
     }
   }
